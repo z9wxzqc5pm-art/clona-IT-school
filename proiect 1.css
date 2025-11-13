@@ -1,0 +1,344 @@
+/* ========================================================= */
+/* VARIABLES */
+/* ========================================================= */
+:root {
+  --text-light: #eaeaea;
+  --text-white: #ffffff;
+  --text-secondary: #fbb44c;
+
+  --bg-primary: #141e4c;
+  --bg-secondary: #dfedf5;
+  --bg-dark: #101d42;
+  --bg-light: #ffffff;
+
+  --button-color: #2bb686;
+}
+
+/* ========================================================= */
+/* RESET & BASE STYLES */
+/* ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--bg-dark);
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--bg-dark);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* ========================================================= */
+/* ✅ NAVBAR */
+/* ========================================================= */
+header {
+  background-color: var(--bg-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  height: 55px;
+}
+
+/* links desktop */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-white);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--text-secondary);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--text-white);
+}
+
+#menu-toggle {
+  display: none;
+}
+
+/* ✅ responsive nav */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: var(--bg-primary);
+    flex-direction: column;
+    padding: 2rem 0;
+    gap: 1.5rem;
+    display: none;
+  }
+
+  #menu-toggle:checked + .hamburger + .nav-links {
+    display: flex;
+  }
+}
+
+/* ========================================================= */
+/* ✅ HERO SECTION */
+/* ========================================================= */
+.hero {
+  background-color: var(--bg-primary);
+  color: var(--text-white);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 900;
+}
+
+.hero p {
+  font-size: 1.35rem;
+  max-width: 650px;
+}
+
+/* { } accent */
+.curly {
+  color: var(--text-secondary);
+  font-weight: 900;
+}
+
+.inside-acolade {
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brands {
+  display: flex;
+  gap: 1rem;
+}
+
+.brands img {
+  height: 22px;
+  opacity: 0.9;
+}
+
+/* ========================================================= */
+/* ✅ CTA BUTTON (ACCESIBIL) */
+/* ========================================================= */
+/* === HERO BUTTON (ACCESIBIL ȘI MIC) === */
+.btn {
+  display: block;
+  background-color: #0A7A4E;
+  color: #ffffff;
+  padding: 1rem 1rem; /* 🔥 BUTON MIC */
+  font-size: 2rem;
+  font-weight: 400px;
+  width: fit-content;
+  border-radius: 6px;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #082d1b;
+  transform: translateY(-2px);
+}
+
+.btn:focus {
+  outline: 3px solid #fbb44c;
+  outline-offset: 3px;
+}
+
+/* mobile stacking */
+@media (max-width: 700px) {
+  .hero-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ========================================================= */
+/* ✅ CALENDAR CURSURI */
+/* ========================================================= */
+.calendar {
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 80%;
+  margin: auto;
+}
+
+.card {
+  padding: 2rem;
+  background: white;
+  border: 2px solid var(--bg-secondary);
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--button-color);
+}
+
+.card h3 {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.info {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.status,
+.online {
+  padding: 6px 14px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  background: #f6f8f9;
+}
+
+.online {
+  background: var(--text-secondary);
+  color: black;
+}
+
+.line {
+  margin-top: auto;
+  height: 4px;
+  background: var(--button-color);
+  border-radius: 6px;
+}
+
+/* responsive grid */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================================= */
+/* ✅ DESPRE NOI */
+/* ========================================================= */
+.despre {
+  background: var(--bg-secondary);
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.despre p {
+  width: 80%;
+  margin: auto;
+  font-size: 1rem;
+}
+
+.galerie {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.galerie img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* ========================================================= */
+/* ✅ PARTENERI */
+/* ========================================================= */
+.parteneri {
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.partners-logos img {
+  max-height: 60px;
+  margin: 1rem;
+}
+
+/* ========================================================= */
+/* ✅ FOOTER */
+/* ========================================================= */
+footer {
+  background: var(--bg-primary);
+  color: var(--text-white);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+

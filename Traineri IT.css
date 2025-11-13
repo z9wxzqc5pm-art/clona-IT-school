@@ -1,0 +1,272 @@
+:root {
+  --text-light: #eaeaea;
+  --text-white: #ffffff;
+
+  --bg-primary: #141e4c;
+  --bg-secondary: #dfedf5;
+  --bg-dark: #101d42;
+  --bg-light: #ffffff;
+
+  --button-color: #2bb686;
+
+  --fs-large: 1rem;
+  --fs-medium: 0.875rem;
+  --fs-small: 0.75rem;
+
+  --spacing-xl: 2.625rem;
+  --spacing-large: 1.75rem;
+  --spacing-medium: 1rem;
+  --spacing-small: 0.5rem;
+  --spacing-tiny: 0.25rem;
+
+  --mobile-logo-height: 45px;
+}
+
+/* ========== GENERAL ========== */
+:root {
+  --text-light: #eaeaea;
+  --text-white: #ffffff;
+  --text-secondary: #fbb44c;
+
+  --bg-primary: #141e4c;
+  --bg-secondary: #dfedf5;
+  --bg-dark: #101d42;
+  --bg-light: #ffffff;
+
+  --button-color: #2bb686;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-light);
+  color: var(--bg-primary);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ========================================================= */
+/* ✅ NAVBAR */
+/* ========================================================= */
+header {
+  background: var(--bg-dark);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  height: 55px;
+  display: block;
+}
+
+/* NAV LINKS - DESKTOP */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+  color: var(--text-secondary);
+}
+
+/* ✅ HAMBURGER BUTTON */
+#menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+}
+
+/* ========================================================= */
+/* ✅ HERO SECTION */
+/* ========================================================= */
+.hero {
+  background: var(--bg-dark);
+  color: var(--text-white);
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* ========================================================= */
+/* ✅ TRAINERS SECTION */
+/* ========================================================= */
+.trainers {
+  padding: 4rem 0;
+}
+
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.trainer-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  padding: 1.6rem;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.trainer-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+}
+
+.trainer-card img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.trainer-name {
+  background: var(--bg-dark);
+  color: var(--text-secondary);
+  padding: 0.5rem 0;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.trainer-card p {
+  font-size: 0.88rem;
+  line-height: 1.5rem;
+  color: var(--bg-primary);
+}
+
+/* ========================================================= */
+/* ✅ FOOTER */
+/* ========================================================= */
+footer {
+  margin-top: auto; /* asta împinge footer-ul în jos */
+  padding: 2rem;
+  background: var(--bg-dark);
+  color: white;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+
+
+/* ========================================================= */
+/* ✅ RESPONSIVE - MOBILE MENU EXACT CA ÎN POZĂ */
+/* ========================================================= */
+/* ASCUNDEM checkbox-ul */
+#menu-toggle {
+  display: none;
+}
+
+/* hamburger pentru mobil */
+.hamburger {
+  color: white;
+  font-size: 2.2rem;
+  cursor: pointer;
+  display: none;
+}
+
+/* responsive logic */
+@media (max-width: 900px) {
+
+  /* arătăm icon-ul pe mobil */
+  .hamburger {
+    display: block;
+  }
+
+  /* navbar devine coloană */
+  .nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ascundem meniul inițial */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 3rem;
+    text-align: center;
+    width: 100%;
+    padding: 3rem;
+    background: var(--bg-dark);
+  }
+
+  /* Când este bifat, meniu se afișează */
+  #menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+  }
+}
+.image-trainer {
+   width: 100%;
+    height: auto;
+    filter: grayscale(100%);
+    border-radius: 50%;
+    overflow: hidden;
+
+    margin-top: -70px;
+
+}
